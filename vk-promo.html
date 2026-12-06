@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!--
+  =============================================================
+  НАСТРОЙКИ ПЕРЕД ПУБЛИКАЦИЕЙ:
+  1. Политика конфиденциальности: найди CONFIG.PRIVACY_URL
+     и убедись что https://rekoyur.ru/privacy-policy.html существует
+  2. Яндекс.Метрика: создай цели вручную в интерфейсе счётчика 114907610:
+     vk_promo_quiz_start, vk_promo_quick_path, vk_promo_step2_complete,
+     vk_promo_step3_complete, vk_promo_lead_success,
+     vk_promo_vk_click, vk_promo_max_click, vk_promo_phone_click
+  3. Яндекс Cloud Functions endpoint: CONFIG.ENDPOINT
+  =============================================================
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Специальное предложение до 31 декабря — По рекомендации</title>
+<meta name="description" content="Бесплатный разбор ситуации. Подготовка документов по алиментам, работе с приставами и разделу имущества с подробной инструкцией по подаче.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://rekoyur.ru/vk-promo.html">
+
+<!-- Яндекс.Метрика счётчик 114907610 -->
+<script type="text/javascript">
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
+ym(114907610,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114907610" style="position:absolute;left:-9999px;" alt=""/></div></noscript>
+
+<style>
+/* ===== СБРОС И БАЗОВЫЕ СТИЛИ ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:16px;scroll-behavior:smooth;}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{animation-duration:.01ms!important;transition-duration:.01ms!important;}}
+body{
+  background-color:#F7F1E8;
+  color:#302116;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  line-height:1.6;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ===== ФАКТУРА ФОНА ===== */
+body::before{
+  content:'';
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  background-image:
+    radial-gradient(ellipse at 20% 50%,rgba(173,133,73,.06) 0%,transparent 60%),
+    radial-gradient(ellipse at 80% 20%,rgba(173,133,73,.04) 0%,transparent 50%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ===== ТИПОГРАФИКА ===== */
+h1,h2,h3,.serif{font-family:Georgia,'Times New Roman',serif;}
+a{color:#65452E;text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* ===== ШАПКА ===== */
+.header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(247,241,232,.95);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(173,133,73,.25);
+  padding:12px 20px;
+}
+.header-inner{
+  max-width:720px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.logo{
+  font-family:Georgia,serif;font-size:1.05rem;font-weight:normal;
+  color:#302116;letter-spacing:.02em;
+}
+.btn-header{
+  background:#65452E;color:#fff;
+  border:none;border-radius:6px;
+  padding:9px 16px;font-size:.85rem;
+  cursor:pointer;white-space:nowrap;
+  transition:background .2s;
+  min-height:40px;
+}
+.btn-header:hover{background:#4d3320;}
+.btn-header:focus-visible{outline:2px solid #AD8549;outline-offset:2px;}
+
+/* ===== КОНТЕЙНЕР ===== */
+.container{max-width:720px;margin:0 auto;padding:0 20px;position:relative;z-index:1;}
+
+/* ===== ЗОЛОТОЙ РАЗДЕЛИТЕЛЬ ===== */
+.gold-line{
+  display:flex;align-items:center;gap:12px;
+  margin:24px 0;color:#AD8549;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;
+}
+.gold-line::before,.gold-line::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,#AD8549,transparent);}
+
+/* ===== ПЕРВЫЙ ЭКРАН ===== */
+.hero{padding:40px 0 32px;}
+.hero-tag{
+  display:inline-block;
+  font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;
+  color:#AD8549;margin-bottom:16px;
+  padding:5px 14px;border:1px solid rgba(173,133,73,.4);border-radius:20px;
+}
+.hero h1{
+  font-size:clamp(1.6rem,5vw,2.4rem);
+  line-height:1.25;margin-bottom:14px;
+  color:#302116;
+}
+.hero h1 span{color:#AD8549;}
+.hero-sub{
+  font-size:1rem;color:#5a4030;
+  margin-bottom:28px;max-width:540px;line-height:1.65;
+}
+.btn-primary{
+  display:inline-block;
+  background:#65452E;color:#fff;
+  border:none;border-radius:8px;
+  padding:15px 28px;font-size:1rem;font-weight:500;
+  cursor:pointer;text-align:center;
+  transition:background .2s,transform .15s;
+  min-height:52px;
+}
+.btn-primary:hover{background:#4d3320;transform:translateY(-1px);}
+.btn-primary:focus-visible{outline:2px solid #AD8549;outline-offset:2px;}
+.hero-hint{font-size:.85rem;color:#8a6a50;margin-top:10px;}
+
+/* ===== SVG ДЕКОР ===== */
+.svg-decor{display:block;width:100%;max-width:280px;margin:28px auto;opacity:.35;}
+
+/* ===== ПРАЙС ===== */
+.section{padding:32px 0;}
+.section-title{
+  font-size:1.2rem;margin-bottom:20px;
+  color:#302116;letter-spacing:.01em;
+}
+.price-list{
+  background:#FFF9F1;
+  border:1px solid rgba(173,133,73,.2);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 2px 16px rgba(101,69,46,.06);
+}
+.price-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:14px 20px;gap:12px;
+  border-bottom:1px solid rgba(173,133,73,.12);
+}
+.price-row:last-child{border-bottom:none;}
+.price-name{font-size:.95rem;color:#302116;flex:1;}
+.price-val{
+  font-weight:600;font-size:.95rem;
+  color:#65452E;white-space:nowrap;
+}
+@media(max-width:420px){
+  .price-row{flex-direction:column;gap:4px;}
+  .price-val{font-size:.9rem;}
+}
+.price-note{font-size:.8rem;color:#8a6a50;margin-top:10px;font-style:italic;}
+.price-include{
+  margin-top:18px;padding:14px 18px;
+  background:#FFF9F1;border-left:3px solid #AD8549;
+  border-radius:0 8px 8px 0;
+  font-size:.93rem;color:#302116;
+}
+.price-free{
+  margin-top:16px;padding:16px 20px;
+  background:linear-gradient(135deg,#FFF9F1,#f5ede0);
+  border:1.5px solid rgba(173,133,73,.35);
+  border-radius:10px;text-align:center;
+}
+.price-free strong{font-size:1.05rem;color:#302116;}
+.price-free p{font-size:.82rem;color:#8a6a50;margin-top:5px;}
+
+/* ===== КВИЗ ===== */
+.quiz-wrap{
+  background:#FFF9F1;
+  border:1px solid rgba(173,133,73,.25);
+  border-radius:16px;
+  padding:28px 24px;
+  box-shadow:0 4px 24px rgba(101,69,46,.07);
+  margin:0 0 40px;
+}
+@media(max-width:480px){.quiz-wrap{padding:22px 16px;}}
+
+.quiz-step{display:none;}
+.quiz-step.active{display:block;}
+
+.progress-bar{
+  display:flex;align-items:center;gap:8px;
+  margin-bottom:22px;
+}
+.progress-label{font-size:.78rem;color:#8a6a50;white-space:nowrap;}
+.progress-track{
+  flex:1;height:4px;background:rgba(173,133,73,.18);
+  border-radius:4px;overflow:hidden;
+}
+.progress-fill{height:100%;background:#AD8549;border-radius:4px;transition:width .35s ease;}
+
+.quiz-step h2{
+  font-size:1.15rem;margin-bottom:8px;
+  color:#302116;line-height:1.35;
+}
+.quiz-step .step-sub{font-size:.88rem;color:#8a6a50;margin-bottom:20px;}
+
+/* Кнопки-варианты */
+.choice-btn{
+  display:block;width:100%;text-align:left;
+  background:#fff;color:#302116;
+  border:1.5px solid rgba(173,133,73,.3);border-radius:10px;
+  padding:13px 16px;font-size:.95rem;
+  cursor:pointer;margin-bottom:10px;
+  transition:border-color .2s,background .2s;
+  min-height:48px;
+}
+.choice-btn:hover{border-color:#AD8549;background:#fdf6ec;}
+.choice-btn:focus-visible{outline:2px solid #AD8549;outline-offset:2px;}
+.choice-btn.selected{
+  border-color:#AD8549;background:#fdf6ec;
+  font-weight:500;
+}
+.choice-btn.selected::before{content:'✓  ';}
+
+/* Чекбоксы */
+.checkbox-list{margin-bottom:18px;}
+.checkbox-item{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 14px;margin-bottom:8px;
+  background:#fff;border:1.5px solid rgba(173,133,73,.25);
+  border-radius:10px;cursor:pointer;
+  transition:border-color .2s,background .2s;
+  min-height:48px;
+}
+.checkbox-item:hover{border-color:#AD8549;background:#fdf6ec;}
+.checkbox-item input[type=checkbox]{
+  width:20px;height:20px;flex-shrink:0;
+  accent-color:#AD8549;cursor:pointer;
+}
+.checkbox-item label{cursor:pointer;font-size:.93rem;color:#302116;}
+
+/* Навигация квиза */
+.quiz-nav{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;}
+.btn-back{
+  background:transparent;color:#65452E;
+  border:1.5px solid rgba(101,69,46,.35);border-radius:8px;
+  padding:12px 20px;font-size:.9rem;cursor:pointer;
+  min-height:46px;transition:border-color .2s,background .2s;
+}
+.btn-back:hover{border-color:#65452E;background:rgba(101,69,46,.05);}
+.btn-back:focus-visible{outline:2px solid #AD8549;outline-offset:2px;}
+.btn-next{
+  flex:1;background:#65452E;color:#fff;
+  border:none;border-radius:8px;
+  padding:12px 20px;font-size:.9rem;font-weight:500;cursor:pointer;
+  min-height:46px;transition:background .2s;
+}
+.btn-next:hover{background:#4d3320;}
+.btn-next:focus-visible{outline:2px solid #AD8549;outline-offset:2px;}
+.btn-next:disabled{background:#c9b09a;cursor:not-allowed;}
+
+/* Форма */
+.form-group{margin-bottom:16px;}
+.form-group label{
+  display:block;font-size:.88rem;color:#5a4030;
+  margin-bottom:5px;font-weight:500;
+}
+.form-group input[type=text],
+.form-group input[type=tel]{
+  width:100%;padding:12px 14px;
+  background:#fff;color:#302116;
+  border:1.5px solid rgba(173,133,73,.35);border-radius:8px;
+  font-size:1rem;
+  transition:border-color .2s;
+}
+.form-group input:focus{
+  outline:none;border-color:#AD8549;
+  box-shadow:0 0 0 3px rgba(173,133,73,.12);
+}
+.form-group .field-error{
+  font-size:.8rem;color:#b94a2c;margin-top:4px;
+  display:none;
+}
+.form-group.has-error input{border-color:#b94a2c;}
+.form-group.has-error .field-error{display:block;}
+
+.consent-row{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:12px 14px;
+  background:#fff;border:1.5px solid rgba(173,133,73,.2);border-radius:8px;
+  margin-bottom:16px;
+}
+.consent-row input[type=checkbox]{
+  width:20px;height:20px;flex-shrink:0;margin-top:1px;
+  accent-color:#AD8549;cursor:pointer;
+}
+.consent-row label{font-size:.82rem;color:#5a4030;cursor:pointer;line-height:1.45;}
+.consent-row a{color:#65452E;text-decoration:underline;}
+.consent-error{font-size:.8rem;color:#b94a2c;margin-top:4px;display:none;}
+
+.btn-submit{
+  width:100%;background:#65452E;color:#fff;
+  border:none;border-radius:8px;
+  padding:15px;font-size:1rem;font-weight:500;
+  cursor:pointer;min-height:52px;
+  transition:background .2s;
+}
+.btn-submit:hover:not(:disabled){background:#4d3320;}
+.btn-submit:disabled{background:#c9b09a;cursor:not-allowed;}
+.btn-submit:focus-visible{outline:2px solid #AD8549;outline-offset:2px;}
+
+.send-status{
+  margin-top:12px;font-size:.88rem;text-align:center;
+  min-height:22px;
+}
+.send-status.error{color:#b94a2c;}
+.send-status.success{color:#3a6b35;}
+
+/* Экран успеха */
+.success-screen{
+  text-align:center;padding:8px 0;
+  display:none;
+}
+.success-screen h2{font-size:1.3rem;margin-bottom:12px;color:#302116;}
+.success-screen p{font-size:.95rem;color:#5a4030;margin-bottom:24px;line-height:1.6;}
+.messenger-btns{display:flex;flex-direction:column;gap:12px;}
+.btn-messenger{
+  display:block;width:100%;
+  padding:14px 20px;border-radius:10px;
+  font-size:.95rem;font-weight:500;text-align:center;
+  border:none;cursor:pointer;text-decoration:none;
+  transition:opacity .2s,transform .15s;
+  min-height:52px;line-height:1.3;
+}
+.btn-messenger:hover{opacity:.88;transform:translateY(-1px);}
+.btn-vk{background:#0077FF;color:#fff;}
+.btn-max{background:#302116;color:#fff;}
+
+/* ===== КОНТАКТЫ ===== */
+.contacts{
+  background:#FFF9F1;
+  border:1px solid rgba(173,133,73,.2);border-radius:12px;
+  padding:28px 24px;text-align:center;margin-bottom:48px;
+}
+.contacts h2{font-size:1.1rem;margin-bottom:4px;}
+.contacts .phone{
+  font-size:1.6rem;font-weight:600;
+  color:#302116;display:block;margin:10px 0 6px;
+  letter-spacing:.02em;
+}
+.contacts .phone:hover{color:#65452E;}
+.contacts .phone-hint{font-size:.82rem;color:#8a6a50;margin-bottom:20px;}
+.contact-btns{display:flex;flex-direction:column;gap:10px;max-width:320px;margin:0 auto;}
+
+/* ===== ФУТЕР ===== */
+.footer{
+  border-top:1px solid rgba(173,133,73,.2);
+  padding:20px;text-align:center;
+  font-size:.78rem;color:#a08870;
+}
+
+/* noscript */
+.noscript-msg{
+  background:#fffbe8;border:1px solid #d4a800;
+  border-radius:8px;padding:16px 20px;margin:20px;
+  font-size:.9rem;color:#302116;
+}
+</style>
+</head>
+<body>
+
+<noscript>
+<div class="noscript-msg">
+  <strong>Для работы страницы включите JavaScript.</strong><br>
+  Вы также можете написать напрямую:<br>
+  <a href="https://vk.me/po_rek">ВКонтакте: vk.me/po_rek</a> &nbsp;|&nbsp;
+  <a href="https://max.ru/u/f9LHodD0cOI_VdCa1kUIw_U5N-pBKaiDfxpFEKr66AM9iU62rQhEcSWKw78">MAX</a>
+</div>
+</noscript>
+
+<!-- ШАПКА -->
+<header class="header">
+  <div class="header-inner">
+    <span class="logo">По рекомендации</span>
+    <button class="btn-header" onclick="scrollToQuiz()" aria-label="Перейти к бесплатному разбору ситуации">Бесплатный разбор</button>
+  </div>
+</header>
+
+<!-- ПЕРВЫЙ ЭКРАН -->
+<main>
+<section class="hero container">
+  <span class="hero-tag">Для тех, с кем мы уже общались</span>
+  <h1 class="serif">Специальное<br>предложение<br><span>до 31 декабря 2026</span></h1>
+  <p class="hero-sub">Помогу разобраться в вашей ситуации и подготовить документы с подробной инструкцией по подаче.</p>
+  <button class="btn-primary" onclick="scrollToQuiz()">Получить бесплатный разбор</button>
+  <p class="hero-hint">Ответьте на несколько вопросов или сразу оставьте контакты</p>
+</section>
+
+<!-- SVG ДЕКОР -->
+<div class="container" aria-hidden="true">
+<svg class="svg-decor" viewBox="0 0 280 32" xmlns="http://www.w3.org/2000/svg">
+  <line x1="0" y1="16" x2="100" y2="16" stroke="#AD8549" stroke-width="0.8" stroke-opacity="0.5"/>
+  <path d="M120,16 Q140,4 160,16 Q180,28 200,16" fill="none" stroke="#AD8549" stroke-width="1" stroke-opacity="0.6"/>
+  <line x1="220" y1="16" x2="280" y2="16" stroke="#AD8549" stroke-width="0.8" stroke-opacity="0.5"/>
+  <circle cx="140" cy="16" r="2.5" fill="#AD8549" fill-opacity="0.5"/>
+</svg>
+</div>
+
+<!-- ПРАЙС -->
+<section class="section container" aria-labelledby="price-title">
+  <h2 class="section-title serif" id="price-title">Стоимость</h2>
+  <div class="price-list">
+    <div class="price-row">
+      <span class="price-name">Иск на алименты в доле от дохода</span>
+      <span class="price-val">5&nbsp;000 рублей</span>
+    </div>
+    <div class="price-row">
+      <span class="price-name">Иск об алиментах в твердой сумме</span>
+      <span class="price-val">15&nbsp;000 рублей</span>
+    </div>
+    <div class="price-row">
+      <span class="price-name">Работа с приставами*</span>
+      <span class="price-val">от 2&nbsp;000 рублей</span>
+    </div>
+    <div class="price-row">
+      <span class="price-name">Иск на раздел имущества*</span>
+      <span class="price-val">от 15&nbsp;000 рублей</span>
+    </div>
+  </div>
+  <p class="price-note">* Требуется углубленный анализ.</p>
+
+  <div class="price-include">
+    Подготовка документов под вашу ситуацию + подробная инструкция по подаче
+  </div>
+
+  <div class="price-free">
+    <strong>Консультация-разбор ситуации — бесплатно</strong>
+    <p>Наличие оснований для требований проверяем на разборе.</p>
+  </div>
+</section>
+
+<!-- КВИЗ -->
+<section class="container" id="quiz-section" aria-labelledby="quiz-heading">
+  <div class="gold-line">Бесплатный разбор ситуации</div>
+
+  <div class="quiz-wrap" role="region" aria-label="Анкета">
+
+    <!-- ШАГ 1 -->
+    <div class="quiz-step active" id="step-1" role="group" aria-labelledby="s1-title">
+      <div class="progress-bar" aria-hidden="true">
+        <span class="progress-label">Шаг 1 из 3</span>
+        <div class="progress-track"><div class="progress-fill" style="width:33%"></div></div>
+      </div>
+      <h2 id="s1-title" tabindex="-1">Расскажите немного о себе — это займет меньше минуты</h2>
+      <p class="step-sub">Так я смогу сразу понять вашу ситуацию и не задавать лишних вопросов в переписке.</p>
+      <button class="choice-btn" id="s1-full" onclick="chooseS1('full')" type="button">Готова ответить на пару вопросов</button>
+      <button class="choice-btn" id="s1-quick" onclick="chooseS1('quick')" type="button">Хочу сразу написать вам</button>
+    </div>
+
+    <!-- ШАГ 2 -->
+    <div class="quiz-step" id="step-2" role="group" aria-labelledby="s2-title">
+      <div class="progress-bar" aria-hidden="true">
+        <span class="progress-label">Шаг 2 из 3</span>
+        <div class="progress-track"><div class="progress-fill" style="width:66%"></div></div>
+      </div>
+      <h2 id="s2-title" tabindex="-1">Что сейчас происходит?</h2>
+      <button class="choice-btn" data-step2 onclick="selectS2(this,'new')" type="button">Только начинаю — ситуация еще не решалась</button>
+      <button class="choice-btn" data-step2 onclick="selectS2(this,'ongoing')" type="button">Уже обращались, но вопрос не решен</button>
+      <button class="choice-btn" data-step2 onclick="selectS2(this,'resolved')" type="button">Ситуация решилась, появилось что-то новое</button>
+      <div class="quiz-nav">
+        <button class="btn-back" onclick="goTo(1)" type="button">← Назад</button>
+        <button class="btn-next" id="s2-next" onclick="goTo(3)" disabled type="button">Далее →</button>
+      </div>
+    </div>
+
+    <!-- ШАГ 3 -->
+    <div class="quiz-step" id="step-3" role="group" aria-labelledby="s3-title">
+      <div class="progress-bar" aria-hidden="true">
+        <span class="progress-label">Шаг 3 из 3</span>
+        <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+      </div>
+      <h2 id="s3-title" tabindex="-1">Какая тема вас касается?</h2>
+      <p class="step-sub">Можно выбрать несколько вариантов.</p>
+      <div class="checkbox-list" role="group" aria-label="Темы">
+        <div class="checkbox-item"><input type="checkbox" id="t1" value="Алименты — взыскать впервые"><label for="t1">Алименты — взыскать впервые</label></div>
+        <div class="checkbox-item"><input type="checkbox" id="t2" value="Алименты — увеличить или изменить форму"><label for="t2">Алименты — увеличить или изменить форму</label></div>
+        <div class="checkbox-item"><input type="checkbox" id="t3" value="Приставы не работают / долг по алиментам"><label for="t3">Приставы не работают / долг по алиментам</label></div>
+        <div class="checkbox-item"><input type="checkbox" id="t4" value="Раздел имущества"><label for="t4">Раздел имущества</label></div>
+        <div class="checkbox-item"><input type="checkbox" id="t5" value="Нотариальное соглашение"><label for="t5">Нотариальное соглашение</label></div>
+        <div class="checkbox-item"><input type="checkbox" id="t6" value="Банкротство / долги"><label for="t6">Банкротство / долги</label></div>
+        <div class="checkbox-item"><input type="checkbox" id="t7" value="Другое"><label for="t7">Другое</label></div>
+      </div>
+      <div class="quiz-nav">
+        <button class="btn-back" onclick="goTo(2)" type="button">← Назад</button>
+        <button class="btn-next" id="s3-next" onclick="goToForm('full')" type="button">Далее →</button>
+      </div>
+    </div>
+
+    <!-- ШАГ 4 — ФОРМА -->
+    <div class="quiz-step" id="step-4" role="group" aria-labelledby="s4-title">
+      <div class="progress-bar" aria-hidden="true" id="progress-step4">
+        <span class="progress-label" id="progress-label4">Контактные данные</span>
+        <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+      </div>
+      <h2 id="s4-title" tabindex="-1">Оставьте контакты для бесплатного разбора</h2>
+      <p class="step-sub">После отправки вы сможете написать мне ВКонтакте или в MAX.</p>
+
+      <form id="quiz-form" novalidate>
+        <div class="form-group" id="fg-name">
+          <label for="f-name">Ваше имя</label>
+          <input type="text" id="f-name" name="name" autocomplete="name" placeholder="" required>
+          <div class="field-error" id="err-name">Пожалуйста, введите ваше имя</div>
+        </div>
+        <div class="form-group" id="fg-phone">
+          <label for="f-phone">Номер телефона</label>
+          <input type="tel" id="f-phone" name="phone" autocomplete="tel" placeholder="" required>
+          <div class="field-error" id="err-phone">Введите корректный номер телефона</div>
+        </div>
+
+        <div class="consent-row">
+          <input type="checkbox" id="consent" name="consent" required>
+          <label for="consent">Я согласна на обработку персональных данных в соответствии с <a href="https://rekoyur.ru/privacy-policy.html" target="_blank" rel="noopener">политикой конфиденциальности</a></label>
+        </div>
+        <div class="consent-error" id="err-consent">Необходимо согласие на обработку персональных данных</div>
+
+        <div aria-live="polite" aria-atomic="true" class="send-status" id="send-status"></div>
+
+        <div class="quiz-nav" style="margin-top:8px;">
+          <button class="btn-back" id="form-back-btn" onclick="formGoBack()" type="button">← Назад</button>
+          <button class="btn-submit" id="submit-btn" type="submit">Отправить заявку</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- ЭКРАН УСПЕХА -->
+    <div class="success-screen" id="success-screen" role="region" aria-labelledby="success-title">
+      <h2 id="success-title" tabindex="-1">Заявка отправлена</h2>
+      <p>Напишите мне в удобный мессенджер, чтобы продолжить общение. Укажите, что вы оставили заявку по акции.</p>
+      <div class="messenger-btns">
+        <a href="https://vk.me/po_rek" class="btn-messenger btn-vk" target="_blank" rel="noopener" onclick="ymGoal('vk_promo_vk_click',{location:'success'})">Написать ВКонтакте</a>
+        <a href="https://max.ru/u/f9LHodD0cOI_VdCa1kUIw_U5N-pBKaiDfxpFEKr66AM9iU62rQhEcSWKw78" class="btn-messenger btn-max" target="_blank" rel="noopener" onclick="ymGoal('vk_promo_max_click',{location:'success'})">Написать в MAX</a>
+      </div>
+    </div>
+
+  </div><!-- /.quiz-wrap -->
+</section>
+
+<!-- КОНТАКТЫ -->
+<section class="contacts container" aria-labelledby="contacts-title">
+  <h2 id="contacts-title">Анастасия Лихачева</h2>
+  <a href="tel:+79920011995" class="phone" onclick="ymGoal('vk_promo_phone_click',{location:'contacts'})">+7&nbsp;992&nbsp;001-19-95</a>
+  <p class="phone-hint">MAX / WhatsApp / Telegram</p>
+  <div class="contact-btns">
+    <a href="https://vk.me/po_rek" class="btn-messenger btn-vk" target="_blank" rel="noopener" onclick="ymGoal('vk_promo_vk_click',{location:'contacts'})">Написать ВКонтакте</a>
+    <a href="https://max.ru/u/f9LHodD0cOI_VdCa1kUIw_U5N-pBKaiDfxpFEKr66AM9iU62rQhEcSWKw78" class="btn-messenger btn-max" target="_blank" rel="noopener" onclick="ymGoal('vk_promo_max_click',{location:'contacts'})">Написать в MAX</a>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <p>© 2026 По рекомендации · <a href="https://rekoyur.ru/privacy-policy.html">Политика конфиденциальности</a></p>
+</footer>
+
+<script>
+// ===== КОНФИГУРАЦИЯ =====
+var CONFIG = {
+  ENDPOINT: 'https://functions.yandexcloud.net/d4edv2kovfk0aumqr376',
+  PRIVACY_URL: 'https://rekoyur.ru/privacy-policy.html'
+};
+
+// ===== СОСТОЯНИЕ КВИЗА =====
+var state = {
+  path: null,       // 'full' | 'quick'
+  step2: null,
+  step3: [],
+  submitted: false
+};
+
+// ===== ЯНДЕКС.МЕТРИКА =====
+function ymGoal(goal, params) {
+  try {
+    if (typeof ym === 'function') {
+      if (params) ym(114907610, 'reachGoal', goal, params);
+      else ym(114907610, 'reachGoal', goal);
+    }
+  } catch(e) {}
+}
+
+// ===== УТИЛИТЫ =====
+function getUTM() {
+  var params = {};
+  try {
+    var search = window.location.search;
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','yclid'].forEach(function(k){
+      var m = new RegExp('[?&]'+k+'=([^&]*)').exec(search);
+      if(m) params[k] = decodeURIComponent(m[1]);
+    });
+  } catch(e) {}
+  return params;
+}
+
+function scrollToQuiz() {
+  var el = document.getElementById('quiz-section');
+  if (!el) return;
+  var y = el.getBoundingClientRect().top + window.pageYOffset - 72;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.scrollTo(0, y);
+  } else {
+    window.scrollTo({top: y, behavior: 'smooth'});
+  }
+}
+
+function focusHeading(stepId) {
+  var el = document.getElementById(stepId);
+  if (el) {
+    el.focus();
+    // Прокрутка только если шаг не в зоне видимости
+    var rect = el.getBoundingClientRect();
+    if (rect.top < 72 || rect.top > window.innerHeight * 0.7) {
+      var wrap = document.getElementById('quiz-section');
+      if (wrap) {
+        var y = wrap.getBoundingClientRect().top + window.pageYOffset - 80;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          window.scrollTo(0, y);
+        } else {
+          window.scrollTo({top: y, behavior: 'smooth'});
+        }
+      }
+    }
+  }
+}
+
+function showStep(n) {
+  document.querySelectorAll('.quiz-step').forEach(function(s){ s.classList.remove('active'); });
+  document.getElementById('success-screen').style.display = 'none';
+  var step = document.getElementById('step-' + n);
+  if (step) {
+    step.classList.add('active');
+    setTimeout(function(){ focusHeading('s'+n+'-title'); }, 50);
+  }
+}
+
+// ===== ШАГ 1 =====
+function chooseS1(path) {
+  state.path = path;
+  document.querySelectorAll('#step-1 .choice-btn').forEach(function(b){ b.classList.remove('selected'); });
+  document.getElementById(path === 'full' ? 's1-full' : 's1-quick').classList.add('selected');
+
+  if (path === 'full') {
+    ymGoal('vk_promo_quiz_start');
+    goTo(2);
+  } else {
+    ymGoal('vk_promo_quick_path');
+    // Сбрасываем ответы шагов 2-3 при быстром пути
+    state.step2 = null;
+    state.step3 = [];
+    goToForm('quick');
+  }
+}
+
+// ===== ШАГ 2 =====
+function selectS2(btn, val) {
+  document.querySelectorAll('[data-step2]').forEach(function(b){ b.classList.remove('selected'); });
+  btn.classList.add('selected');
+  state.step2 = val;
+  document.getElementById('s2-next').disabled = false;
+}
+
+// ===== ШАГ 3 =====
+function goToForm(fromPath) {
+  if (fromPath === 'full') {
+    // Проверяем что выбрана хотя бы одна тема
+    var checked = document.querySelectorAll('.checkbox-list input[type=checkbox]:checked');
+    if (checked.length === 0) {
+      var firstCb = document.querySelector('.checkbox-list input[type=checkbox]');
+      if (firstCb) firstCb.focus();
+      return;
+    }
+    state.step3 = Array.from(checked).map(function(c){ return c.value; });
+    ymGoal('vk_promo_step3_complete');
+  }
+  showStep(4);
+  // Прогресс для быстрого пути
+  var label = document.getElementById('progress-label4');
+  var bar = document.getElementById('progress-step4');
+  if (fromPath === 'quick') {
+    if (label) label.textContent = 'Контактные данные';
+  } else {
+    if (label) label.textContent = 'Шаг 4 из 4';
+  }
+}
+
+// ===== НАВИГАЦИЯ =====
+function goTo(n) {
+  if (n === 3) {
+    ymGoal('vk_promo_step2_complete');
+  }
+  showStep(n);
+}
+
+function formGoBack() {
+  if (state.path === 'quick') {
+    showStep(1);
+  } else {
+    showStep(3);
+  }
+}
+
+// ===== ВАЛИДАЦИЯ =====
+function validatePhone(val) {
+  var digits = val.replace(/\D/g,'');
+  return digits.length >= 10 && digits.length <= 12;
+}
+
+function clearErrors() {
+  ['fg-name','fg-phone'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.classList.remove('has-error');
+  });
+  var ce = document.getElementById('err-consent');
+  if(ce) ce.style.display = 'none';
+}
+
+// ===== ОТПРАВКА =====
+document.addEventListener('DOMContentLoaded', function(){
+  var form = document.getElementById('quiz-form');
+  if (!form) return;
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (state.submitted) return;
+
+    clearErrors();
+    var valid = true;
+
+    var nameVal = document.getElementById('f-name').value.trim();
+    var phoneVal = document.getElementById('f-phone').value.trim();
+    var consentVal = document.getElementById('consent').checked;
+
+    if (!nameVal) {
+      document.getElementById('fg-name').classList.add('has-error');
+      valid = false;
+    }
+    if (!validatePhone(phoneVal)) {
+      document.getElementById('fg-phone').classList.add('has-error');
+      valid = false;
+    }
+    if (!consentVal) {
+      document.getElementById('err-consent').style.display = 'block';
+      valid = false;
+    }
+    if (!valid) return;
+
+    var submitBtn = document.getElementById('submit-btn');
+    var statusEl = document.getElementById('send-status');
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Отправляем…';
+    statusEl.className = 'send-status';
+    statusEl.textContent = '';
+
+    var payload = {
+      topic: 'ВК-акция декабрь',
+      source: 'ВКонтакте / акция декабрь 2026',
+      source_page: '/vk-promo.html',
+      name: nameVal,
+      phone: phoneVal,
+      path: state.path === 'quick' ? 'Быстрое обращение' : 'Полный квиз',
+      status: state.path === 'full' && state.step2 ? state.step2 : null,
+      topics: state.path === 'full' && state.step3.length ? state.step3.join('; ') : null,
+      utm: getUTM(),
+      consent: true,
+      submitted_at: new Date().toISOString(),
+      url: window.location.href
+    };
+
+    fetch(CONFIG.ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    .then(function(res){
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(function(data){
+      if (data && data.ok === false) throw new Error('Server error');
+      state.submitted = true;
+      ymGoal('vk_promo_lead_success');
+      // Показываем экран успеха
+      document.querySelectorAll('.quiz-step').forEach(function(s){ s.classList.remove('active'); });
+      var ss = document.getElementById('success-screen');
+      ss.style.display = 'block';
+      setTimeout(function(){ focusHeading('success-title'); }, 50);
+    })
+    .catch(function(){
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Отправить заявку';
+      statusEl.className = 'send-status error';
+      statusEl.textContent = 'Не удалось отправить заявку. Напишите мне напрямую ВКонтакте или в MAX — ссылки ниже.';
+    });
+  });
+});
+</script>
+</body>
+</html>
