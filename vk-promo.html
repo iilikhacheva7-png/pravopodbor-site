@@ -154,9 +154,10 @@ a:hover{text-decoration:underline;}
   font-weight:600;font-size:.95rem;
   color:#65452E;white-space:nowrap;
 }
-@media(max-width:420px){
+@media(max-width:480px){
   .price-row{flex-direction:column;gap:4px;}
   .price-val{font-size:.9rem;}
+  .price-name{font-size:.9rem;}
 }
 .price-note{font-size:.8rem;color:#8a6a50;margin-top:10px;font-style:italic;}
 .price-include{
@@ -420,6 +421,10 @@ a:hover{text-decoration:underline;}
       <span class="price-val">15&nbsp;000 рублей</span>
     </div>
     <div class="price-row">
+      <span class="price-name">Иск о взыскании неустойки по алиментам</span>
+      <span class="price-val">15&nbsp;000 рублей</span>
+    </div>
+    <div class="price-row">
       <span class="price-name">Работа с приставами*</span>
       <span class="price-val">от 2&nbsp;000 рублей</span>
     </div>
@@ -485,6 +490,7 @@ a:hover{text-decoration:underline;}
       <div class="checkbox-list" role="group" aria-label="Темы">
         <div class="checkbox-item"><input type="checkbox" id="t1" value="Алименты — взыскать впервые"><label for="t1">Алименты — взыскать впервые</label></div>
         <div class="checkbox-item"><input type="checkbox" id="t2" value="Алименты — увеличить или изменить форму"><label for="t2">Алименты — увеличить или изменить форму</label></div>
+        <div class="checkbox-item"><input type="checkbox" id="t8" value="Неустойка за просрочку алиментов"><label for="t8">Неустойка за просрочку алиментов</label></div>
         <div class="checkbox-item"><input type="checkbox" id="t3" value="Приставы не работают / долг по алиментам"><label for="t3">Приставы не работают / долг по алиментам</label></div>
         <div class="checkbox-item"><input type="checkbox" id="t4" value="Раздел имущества"><label for="t4">Раздел имущества</label></div>
         <div class="checkbox-item"><input type="checkbox" id="t5" value="Нотариальное соглашение"><label for="t5">Нотариальное соглашение</label></div>
