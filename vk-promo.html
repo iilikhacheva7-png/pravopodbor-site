@@ -514,7 +514,7 @@ a:hover{text-decoration:underline;}
         </div>
         <div class="form-group" id="fg-phone">
           <label for="f-phone">Номер телефона</label>
-          <input type="tel" id="f-phone" name="phone" autocomplete="tel" placeholder="" required>
+          <input type="tel" id="f-phone" name="phone" autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
           <div class="field-error" id="err-phone">Введите корректный номер телефона</div>
         </div>
 
@@ -707,10 +707,44 @@ function formGoBack() {
   }
 }
 
+// ===== МАСКА ТЕЛЕФОНА =====
+function initPhoneMask() {
+  var inp = document.getElementById('f-phone');
+  if (!inp) return;
+
+  inp.addEventListener('focus', function() {
+    if (!this.value) this.value = '+7 (';
+  });
+
+  inp.addEventListener('input', function(e) {
+    var val = this.value.replace(/\D/g, '');
+    // Убираем лишний 7/8 в начале
+    if (val.length > 0 && (val[0] === '7' || val[0] === '8')) val = val.slice(1);
+    var masked = '+7 (';
+    if (val.length > 0) masked += val.slice(0,3);
+    if (val.length >= 3) masked += ') ' + val.slice(3,6);
+    if (val.length >= 6) masked += '-' + val.slice(6,8);
+    if (val.length >= 8) masked += '-' + val.slice(8,10);
+    this.value = masked;
+  });
+
+  inp.addEventListener('keydown', function(e) {
+    // Не даём удалить префикс +7 (
+    if ((e.key === 'Backspace' || e.key === 'Delete') && this.value.length <= 4) {
+      e.preventDefault();
+    }
+  });
+
+  inp.addEventListener('blur', function() {
+    if (this.value === '+7 (') this.value = '';
+  });
+}
+
 // ===== ВАЛИДАЦИЯ =====
 function validatePhone(val) {
   var digits = val.replace(/\D/g,'');
-  return digits.length >= 10 && digits.length <= 12;
+  // После нормализации: 7XXXXXXXXXX = 11 цифр
+  return digits.length === 11;
 }
 
 function clearErrors() {
@@ -724,6 +758,8 @@ function clearErrors() {
 
 // ===== ОТПРАВКА =====
 document.addEventListener('DOMContentLoaded', function(){
+  initPhoneMask();
+
   var form = document.getElementById('quiz-form');
   if (!form) return;
 
