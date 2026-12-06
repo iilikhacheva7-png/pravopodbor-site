@@ -449,8 +449,8 @@ a:hover{text-decoration:underline;}
     <!-- ШАГ 1 -->
     <div class="quiz-step active" id="step-1" role="group" aria-labelledby="s1-title">
       <div class="progress-bar" aria-hidden="true">
-        <span class="progress-label">Шаг 1 из 3</span>
-        <div class="progress-track"><div class="progress-fill" style="width:33%"></div></div>
+        <span class="progress-label">Шаг 1 из 4</span>
+        <div class="progress-track"><div class="progress-fill" style="width:25%"></div></div>
       </div>
       <h2 id="s1-title" tabindex="-1">Расскажите немного о себе — это займет меньше минуты</h2>
       <p class="step-sub">Так я смогу сразу понять вашу ситуацию и не задавать лишних вопросов в переписке.</p>
@@ -461,8 +461,8 @@ a:hover{text-decoration:underline;}
     <!-- ШАГ 2 -->
     <div class="quiz-step" id="step-2" role="group" aria-labelledby="s2-title">
       <div class="progress-bar" aria-hidden="true">
-        <span class="progress-label">Шаг 2 из 3</span>
-        <div class="progress-track"><div class="progress-fill" style="width:66%"></div></div>
+        <span class="progress-label">Шаг 2 из 4</span>
+        <div class="progress-track"><div class="progress-fill" style="width:50%"></div></div>
       </div>
       <h2 id="s2-title" tabindex="-1">Что сейчас происходит?</h2>
       <button class="choice-btn" data-step2 onclick="selectS2(this,'new')" type="button">Только начинаю — ситуация еще не решалась</button>
@@ -477,8 +477,8 @@ a:hover{text-decoration:underline;}
     <!-- ШАГ 3 -->
     <div class="quiz-step" id="step-3" role="group" aria-labelledby="s3-title">
       <div class="progress-bar" aria-hidden="true">
-        <span class="progress-label">Шаг 3 из 3</span>
-        <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+        <span class="progress-label">Шаг 3 из 4</span>
+        <div class="progress-track"><div class="progress-fill" style="width:75%"></div></div>
       </div>
       <h2 id="s3-title" tabindex="-1">Какая тема вас касается?</h2>
       <p class="step-sub">Можно выбрать несколько вариантов.</p>
@@ -550,7 +550,7 @@ a:hover{text-decoration:underline;}
 <section class="contacts container" aria-labelledby="contacts-title">
   <h2 id="contacts-title">Анастасия Лихачева</h2>
   <a href="tel:+79920011995" class="phone" onclick="ymGoal('vk_promo_phone_click',{location:'contacts'})">+7&nbsp;992&nbsp;001-19-95</a>
-  <p class="phone-hint">MAX / WhatsApp / Telegram</p>
+  <p class="phone-hint">ВКонтакте / MAX</p>
   <div class="contact-btns">
     <a href="https://vk.me/po_rek" class="btn-messenger btn-vk" target="_blank" rel="noopener" onclick="ymGoal('vk_promo_vk_click',{location:'contacts'})">Написать ВКонтакте</a>
     <a href="https://max.ru/u/f9LHodD0cOI_VdCa1kUIw_U5N-pBKaiDfxpFEKr66AM9iU62rQhEcSWKw78" class="btn-messenger btn-max" target="_blank" rel="noopener" onclick="ymGoal('vk_promo_max_click',{location:'contacts'})">Написать в MAX</a>
@@ -684,11 +684,7 @@ function goToForm(fromPath) {
   // Прогресс для быстрого пути
   var label = document.getElementById('progress-label4');
   var bar = document.getElementById('progress-step4');
-  if (fromPath === 'quick') {
-    if (label) label.textContent = 'Контактные данные';
-  } else {
-    if (label) label.textContent = 'Шаг 4 из 4';
-  }
+  if (label) label.textContent = 'Шаг 4 из 4';
 }
 
 // ===== НАВИГАЦИЯ =====
