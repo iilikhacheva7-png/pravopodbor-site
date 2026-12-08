@@ -696,6 +696,22 @@ function collectUtm() {
   };
 }
 
+// ══ РЕКЛАМНЫЕ ПАРАМЕТРЫ (v4) ═════════════════════════════════════
+var _adParams = {
+  client_id:   '',
+  yclid:       (new URLSearchParams(window.location.search)).get('yclid') || '',
+  landing_url: window.location.href,
+  referrer:    document.referrer || ''
+};
+// ClientID Яндекс Метрики 110730303 — первая попытка при загрузке страницы
+(function() {
+  try {
+    ym(110730303, 'getClientID', function(id) {
+      if (id) _adParams.client_id = String(id);
+    });
+  } catch(e) { /* Метрика не готова — повтор будет перед отправкой */ }
+})();
+
 // ══ КВИЗ — РАЗВЕТВЛЁННАЯ ЛОГИКА ══════════════════════════════════
 
 var answers = {};
@@ -904,7 +920,7 @@ function hideFormError() {
 
 var submitBtn = document.getElementById('al-submit-btn');
 if (submitBtn) {
-  submitBtn.addEventListener('click', function() {
+  submitBtn.addEventListener('click', async function() {
     if (submitInProgress) return;
     hideFormError();
 
@@ -941,6 +957,23 @@ if (submitBtn) {
       return;
     }
 
+    // Повторная попытка ClientID перед отправкой (таймаут 1500 мс)
+    if (!_adParams.client_id) {
+      await new Promise(function(resolve) {
+        var done = false;
+        var timer = setTimeout(function() { done = true; resolve(); }, 1500);
+        try {
+          ym(110730303, 'getClientID', function(id) {
+            if (!done) {
+              clearTimeout(timer);
+              if (id) _adParams.client_id = String(id);
+              resolve();
+            }
+          });
+        } catch(e) { clearTimeout(timer); resolve(); }
+      });
+    }
+
     submitInProgress = true;
     submitBtn.disabled = true;
     submitBtn.textContent = 'Отправляем…';
@@ -964,7 +997,11 @@ if (submitBtn) {
       utm:          collectUtm(),
       consent:      true,
       website:      honeypot,
-      submitted_at: new Date().toISOString()
+      submitted_at: new Date().toISOString(),
+      client_id:    _adParams.client_id,
+      yclid:        _adParams.yclid,
+      landing_url:  _adParams.landing_url,
+      referrer:     _adParams.referrer
     };
 
     fetch(CF_ENDPOINT, {
