@@ -440,9 +440,7 @@ body {
 </footer>
 
 <script>
-const TG_TOKEN = '8877924330:AAF2VjYIjHiQLi7vBN6MoQmO3rtkGSYJFzI';
-const TG_CHAT  = '8091089728';
-const TG_URL   = 'https://api.telegram.org/bot' + TG_TOKEN + '/sendMessage';
+const CF_ENDPOINT = 'https://functions.yandexcloud.net/d4edv2kovfk0aumqr376';
 
 const steps = [
   {
@@ -1089,43 +1087,27 @@ function submitForm() {
   btn.textContent = 'Отправляем...';
   btn.disabled = true;
   var text = buildEmailText();
-  // Telegram ограничивает сообщение 4096 символами — режем если длиннее
-  var chunks = [];
-  var chunkSize = 3800;
-  var header = '📋 АНКЕТА: РАЗДЕЛ ИМУЩЕСТВА\n'
-    + '👤 ' + (answers['name'] || '—') + '\n'
-    + '📞 ' + (answers['phone'] || '—') + '\n'
-    + '──────────────────\n';
-  var body = text;
-  // Разбиваем на части если длинно
-  var fullMsg = header + body;
-  for (var i = 0; i < fullMsg.length; i += chunkSize) {
-    chunks.push(fullMsg.slice(i, i + chunkSize));
-  }
-
-  // Добавляем расчёт госпошлины последним сообщением
+  var all = '📋 АНКЕТА: РАЗДЕЛ ИМУЩЕСТВА\n' + text;
   var dutyMsg = buildDutyText();
-  if (dutyMsg) chunks.push('💰 РАСЧЁТ ГОСПОШЛИНЫ\n👤 ' + (answers['name'] || '—') + '\n──────────────────\n' + dutyMsg);
-
-  function sendChunk(idx) {
-    if (idx >= chunks.length) { showThankYou(); return; }
-    fetch(TG_URL, {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({
-        chat_id: TG_CHAT,
-        text:    chunks[idx]
-      })
+  if (dutyMsg) all += '\n\n💰 РАСЧЁТ ГОСПОШЛИНЫ\n' + dutyMsg;
+  var dg = String(answers['phone'] || '').replace(/\D/g, '');
+  if (dg.length === 11 && (dg[0] === '7' || dg[0] === '8')) dg = '7' + dg.slice(1);
+  var contact = dg.length === 11 ? '+' + dg : String(answers['phone'] || '');
+  var qp = new URLSearchParams(location.search), utm = {};
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){ utm[k] = qp.get(k) || ''; });
+  fetch(CF_ENDPOINT, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      topic: 'Раздел имущества (анкета)', source_page: '/razdel-quiz.html',
+      name: answers['name'] || '', contact: contact, city: answers['city'] || '',
+      answers: {'Анкета': all}, utm: utm, consent: true,
+      submitted_at: new Date().toISOString(), landing_url: location.href, referrer: document.referrer || ''
     })
-    .then(function(r) { return r.json(); })
-    .then(function(d) {
-      if (d.ok) { sendChunk(idx + 1); }
-      else { console.error('TG error', d); showError(); }
-    })
-    .catch(function() { showError(); });
-  }
-
-  sendChunk(0);
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(d) { if (d && d.ok) showThankYou(); else showError(); })
+  .catch(function() { showError(); });
 }
 
 function showThankYou() {
