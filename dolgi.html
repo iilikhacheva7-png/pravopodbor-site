@@ -52,7 +52,7 @@ k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNo
 (window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
 ym(110730303,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:false});
 </script>
-<script src="https://forms.yandex.ru/_static/embed.js"></script>
+<script src="/assets/lead-form.js"></script>
 </head>
 <body>
 <div class="wrap"><header><a class="logo" href="/">По <span>рекомендации</span></a><div class="headnote">Юридическая помощь · онлайн по России</div></header></div>
@@ -120,8 +120,6 @@ ym(110730303,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webv
     <p style="font-size:14px;color:var(--ink-soft,#a9b4c7);margin-bottom:16px;line-height:1.65;">
       Перед началом теста подтвердите согласие на обработку персональных данных.
     </p>
-    <iframe id="dg-consent-iframe" frameborder="0" name="ya-form-6a968358f47e73036be3a17c"
-      style="width:100%;min-height:420px;border:0;" scrolling="no"></iframe>
     <noscript>
       <p style="margin-top:16px;font-size:13px;color:var(--ink-soft,#a9b4c7);">
         Включите JavaScript или <a href="mailto:alikhacheva7@yandex.ru" style="color:#c9a84c;">напишите напрямую</a>.
@@ -166,13 +164,6 @@ ym(110730303,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webv
     Анкета нужна, чтобы сопоставить заявку с вашим сообщением. Подробности ситуации и документы не указывайте в форме — их можно обсудить после того, как вы самостоятельно напишете нам в мессенджере.
   </p>
 <div id="dg-yform-wrap" style="width:100%;max-width:650px;margin:0 auto;">
-  <iframe
-    id="dg-yform"
-    frameborder="0"
-    name="ya-form-6a966ca9f47e73fef3e3a154"
-    style="width:100%;min-height:520px;border:0;"
-    scrolling="no">
-  </iframe>
 </div>
   <p style="font-size:12px;color:var(--ink-soft,#a9b4c7);margin-top:10px;text-align:center;">
     <a href="/privacy-policy.html" style="color:#c9a84c;">Политика обработки персональных данных</a>
@@ -246,20 +237,6 @@ function generateRequestId() {
     return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
   });
 }
-function buildConsentFormUrl(requestId) {
-  var u = new URL('https://forms.yandex.ru/u/6a968358f47e73036be3a17c/');
-  u.searchParams.set('iframe', '1');
-  u.searchParams.set('request_id', requestId);
-  return u.toString();
-}
-function buildFinalFormUrl(leadTopic, quizAnswers, requestId) {
-  var u = new URL('https://forms.yandex.ru/u/6a966ca9f47e73fef3e3a154/');
-  u.searchParams.set('iframe',       '1');
-  u.searchParams.set('lead_topic',   leadTopic);
-  u.searchParams.set('quiz_answers', quizAnswers);
-  u.searchParams.set('request_id',   requestId);
-  return u.toString();
-}
 function buildQuizAnswers(fields) {
   return fields.map(function(f) {
     var el = document.getElementById(f.id);
@@ -271,18 +248,12 @@ function showStep(n){
   document.querySelectorAll('.step').forEach(s=>s.classList.toggle('active',+s.dataset.step===n));
   document.getElementById('bar').style.width=(n/total*100)+'%';
   if(n===6){
-    var dgIframe=document.getElementById('dg-yform');
-    if(dgIframe && !dgIframe.getAttribute('src')) {
-      var dgFinalId = sessionStorage.getItem('rekoyur_request_id:/dolgi.html') || '';
-      var dgAnswers = buildQuizAnswers([
-        {label:'Сумма долгов',   id:'fDebt'},
-        {label:'Виды долгов',    id:'fTypes'},
-        {label:'Платёж в месяц', id:'fPay'},
-        {label:'Доход',          id:'fIncome'},
-        {label:'Имущество',      id:'fProperty'}
-      ]);
-      dgIframe.setAttribute('src', buildFinalFormUrl('Долги и банкротство', dgAnswers, dgFinalId));
-    }
+    var wrap=document.getElementById('dg-yform-wrap');
+      if(wrap && !wrap.getAttribute('data-mounted')){
+        wrap.setAttribute('data-mounted','1');
+        RekoLead.mount(wrap,{topic:'Долги и банкротство',goal:'dolgi_form_submit',answers:function(){return {'Сумма долгов':(document.getElementById('fDebt')||{}).value||'','Виды долгов':(document.getElementById('fTypes')||{}).value||'','Платёж в месяц':(document.getElementById('fPay')||{}).value||'','Доход':(document.getElementById('fIncome')||{}).value||'','Имущество':(document.getElementById('fProperty')||{}).value||''};},
+          onSuccess:function(){document.getElementById('debtForm').style.display='none';var b=document.querySelector('.progress');if(b)b.style.display='none';document.getElementById('success').style.display='block';}});
+      }
   }
 }
 function selectedValues(box){return [...box.querySelectorAll('.option.selected')].map(b=>b.textContent.trim()).join(', ')}
@@ -367,7 +338,7 @@ document.addEventListener('DOMContentLoaded', function() {
   var KEY_CDONE = 'rekoyur_consent_completed:' + QUIZ_PATH;
   var storedId    = sessionStorage.getItem(KEY_RID);
   var consentDone = sessionStorage.getItem(KEY_CDONE);
-  var consentOk   = !!(storedId && consentDone && consentDone === storedId);
+  var consentOk   = true; // согласие даётся галочкой в итоговой форме
   var consentScreen = document.getElementById('consent-screen');
   var quizDiv       = document.querySelector('.quiz');
   if (consentOk) {

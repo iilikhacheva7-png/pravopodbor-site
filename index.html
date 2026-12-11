@@ -729,7 +729,7 @@
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/110730303" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
-<script src="https://forms.yandex.ru/_static/embed.js"></script>
+
 </head>
 <body>
 
@@ -1149,20 +1149,7 @@
     <h3>Получить помощь</h3>
     <p class="modal-sub">Опишите ситуацию — помогу с документом или подберу юриста бесплатно.</p>
     <p style="font-size:13px;color:var(--ink-soft,#a9b4c7);margin-bottom:16px;line-height:1.65;max-width:500px;margin-left:auto;margin-right:auto;text-align:center;">Анкета нужна, чтобы сопоставить заявку с вашим сообщением. Подробности ситуации и документы не указывайте в форме — их можно обсудить после того, как вы самостоятельно напишете нам в мессенджере.</p>
-<div style="width:100%;max-width:650px;margin:0 auto 16px;">
-  <iframe
-    src="https://forms.yandex.ru/u/6a966ca9f47e73fef3e3a154/?iframe=1"
-    frameborder="0"
-    name="ya-form-6a966ca9f47e73fef3e3a154"
-    style="width:100%;min-height:480px;border:0;"
-    scrolling="no">
-  </iframe>
-  <p style="font-size:12px;color:var(--ink-soft,#a9b4c7);margin-top:8px;text-align:center;">
-    <a href="/privacy-policy.html" style="color:#c9a84c;">Политика обработки персональных данных</a>
-    &nbsp;·&nbsp;
-    <a href="/consent-personal-data.html" style="color:#c9a84c;">Согласие на обработку персональных данных</a>
-  </p>
-</div>
+<div id="rl-client" style="width:100%;max-width:650px;margin:0 auto 16px;"></div>
 <hr style="border-color:rgba(255,255,255,0.08);margin:8px 0 16px;">
 <p style="font-size:13px;color:var(--ink-soft,#a9b4c7);text-align:center;margin-bottom:12px;">Или напишите напрямую:</p>
 <div style="text-align:center;padding:24px 20px;">
@@ -1202,20 +1189,7 @@
     <h3>Свяжитесь со мной</h3>
     <p class="modal-sub">Оставьте контакт — свяжусь удобным для вас способом.</p>
     <p style="font-size:13px;color:var(--ink-soft,#a9b4c7);margin-bottom:16px;line-height:1.65;max-width:500px;margin-left:auto;margin-right:auto;text-align:center;">Анкета нужна, чтобы сопоставить заявку с вашим сообщением. Подробности ситуации и документы не указывайте в форме — их можно обсудить после того, как вы самостоятельно напишете нам в мессенджере.</p>
-<div style="width:100%;max-width:650px;margin:0 auto 16px;">
-  <iframe
-    src="https://forms.yandex.ru/u/6a966ca9f47e73fef3e3a154/?iframe=1"
-    frameborder="0"
-    name="ya-form-6a966ca9f47e73fef3e3a154"
-    style="width:100%;min-height:480px;border:0;"
-    scrolling="no">
-  </iframe>
-  <p style="font-size:12px;color:var(--ink-soft,#a9b4c7);margin-top:8px;text-align:center;">
-    <a href="/privacy-policy.html" style="color:#c9a84c;">Политика обработки персональных данных</a>
-    &nbsp;·&nbsp;
-    <a href="/consent-personal-data.html" style="color:#c9a84c;">Согласие на обработку персональных данных</a>
-  </p>
-</div>
+<div id="rl-callback" style="width:100%;max-width:650px;margin:0 auto 16px;"></div>
 <hr style="border-color:rgba(255,255,255,0.08);margin:8px 0 16px;">
 <p style="font-size:13px;color:var(--ink-soft,#a9b4c7);text-align:center;margin-bottom:12px;">Или напишите напрямую:</p>
 <div style="text-align:center;padding:24px 20px;">
@@ -1338,14 +1312,6 @@ function ymSafeMsg(messenger, page) {
 
 
 // ── Формирование URL Яндекс Формы ─────────────────────────────
-function buildYaFormUrl(leadTopic) {
-  var u = new URL('https://forms.yandex.ru/u/6a966ca9f47e73fef3e3a154/');
-  u.searchParams.set('iframe', '1');
-  if (leadTopic) {
-    u.searchParams.set('lead_topic', leadTopic);
-  }
-  return u.toString();
-}
 </script>
 
 
@@ -1380,5 +1346,21 @@ function buildYaFormUrl(leadTopic) {
   </button>
 </div>
 <!-- /Floating chat widget -->
+
+<script src="/assets/lead-form.js"></script>
+<script>
+(function(){
+  var DIRS=["Алименты","Долги и банкротство","Трудовой спор","Возврат страховки","Юридические документы","Подбор юриста","Другое"];
+  ['client','callback'].forEach(function(t){
+    RekoLead.mount(document.getElementById('rl-'+t),{
+      directions:DIRS, goal:'index_form_submit', sourcePage:'/index.html (modal '+t+')',
+      onSuccess:function(){
+        document.getElementById('rl-'+t).style.display='none';
+        var ok=document.getElementById('success-'+t); if(ok) ok.style.display='block';
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>

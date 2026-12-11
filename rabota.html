@@ -261,7 +261,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);background:var(--navy)}
   @media(min-width:500px){ .msng-btns{ flex-direction:row; max-width:none; justify-content:center; } }
 
 </style>
-<script src="https://forms.yandex.ru/_static/embed.js"></script>
+<script src="/assets/lead-form.js"></script>
 </head>
 <body>
 
@@ -570,8 +570,6 @@ footer{padding:30px 0;border-top:1px solid var(--line);background:var(--navy)}
     <p style="font-size:14px;color:var(--ink-soft,#a9b4c7);margin-bottom:16px;line-height:1.65;">
       Перед началом теста подтвердите согласие на обработку персональных данных.
     </p>
-    <iframe id="rb-consent-iframe" frameborder="0" name="ya-form-6a968358f47e73036be3a17c"
-      style="width:100%;min-height:420px;border:0;" scrolling="no"></iframe>
     <noscript>
       <p style="margin-top:16px;font-size:13px;color:var(--ink-soft,#a9b4c7);">
         Включите JavaScript или <a href="mailto:alikhacheva7@yandex.ru" style="color:#c9a84c;">напишите напрямую</a>.
@@ -657,13 +655,6 @@ footer{padding:30px 0;border-top:1px solid var(--line);background:var(--navy)}
                 <div class="step-q" data-step="5">
           <p style="font-size:13px;color:var(--ink-soft,#a9b4c7);margin-bottom:16px;line-height:1.65;max-width:500px;margin-left:auto;margin-right:auto;text-align:center;">Анкета нужна, чтобы сопоставить заявку с вашим сообщением. Подробности ситуации и документы не указывайте в форме — их можно обсудить после того, как вы самостоятельно напишете нам в мессенджере.</p>
           <div id="rb-yform-wrap" style="width:100%;max-width:650px;margin:0 auto;">
-            <iframe
-              id="rb-yform"
-              frameborder="0"
-              name="ya-form-6a966ca9f47e73fef3e3a154"
-              style="width:100%;min-height:520px;border:0;"
-              scrolling="no">
-            </iframe>
           </div>
           <p style="font-size:12px;color:var(--ink-soft,#a9b4c7);margin-top:10px;text-align:center;">
             <a href="/privacy-policy.html" style="color:#c9a84c;">Политика обработки персональных данных</a>
@@ -792,20 +783,6 @@ function generateRequestId() {
     return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
   });
 }
-function buildConsentFormUrl(requestId) {
-  var u = new URL('https://forms.yandex.ru/u/6a968358f47e73036be3a17c/');
-  u.searchParams.set('iframe', '1');
-  u.searchParams.set('request_id', requestId);
-  return u.toString();
-}
-function buildFinalFormUrl(leadTopic, quizAnswers, requestId) {
-  var u = new URL('https://forms.yandex.ru/u/6a966ca9f47e73fef3e3a154/');
-  u.searchParams.set('iframe',       '1');
-  u.searchParams.set('lead_topic',   leadTopic);
-  u.searchParams.set('quiz_answers', quizAnswers);
-  u.searchParams.set('request_id',   requestId);
-  return u.toString();
-}
 function buildQuizAnswers(fields) {
   return fields.map(function(f) {
     var el = document.getElementById(f.id);
@@ -819,7 +796,7 @@ document.addEventListener('DOMContentLoaded', function() {
   var KEY_CDONE = 'rekoyur_consent_completed:' + QUIZ_PATH;
   var storedId    = sessionStorage.getItem(KEY_RID);
   var consentDone = sessionStorage.getItem(KEY_CDONE);
-  var consentOk   = !!(storedId && consentDone && consentDone === storedId);
+  var consentOk   = true; // согласие даётся галочкой в итоговой форме
   var consentScreen = document.getElementById('consent-screen');
   var quizDiv       = document.querySelector('.quiz');
   if (consentOk) {
@@ -860,19 +837,13 @@ function rbShowStep(n) {
 
     // Встраивание Яндекс Формы на последнем шаге
     if(isLast) {
-      var rbIframe = document.getElementById('rb-yform');
-      if(rbIframe && !rbIframe.getAttribute('src')) {
-        var rbFinalId = sessionStorage.getItem('rekoyur_request_id:/rabota.html') || '';
-      var rbAnswers = buildQuizAnswers([
-        {label:'Что произошло',   id:'fWhat'},
-        {label:'Статус',          id:'fStatus'},
-        {label:'Доказательства',  id:'fProof'},
-        {label:'Когда произошло', id:'fWhen'}
-      ]);
-      rbIframe.setAttribute('src', buildFinalFormUrl('Трудовой спор', rbAnswers, rbFinalId));
+      var wrap=document.getElementById('rb-yform-wrap');
+      if(wrap && !wrap.getAttribute('data-mounted')){
+        wrap.setAttribute('data-mounted','1');
+        RekoLead.mount(wrap,{topic:'Трудовой спор',goal:'rabota_form_submit',answers:function(){return {'Что произошло':(document.getElementById('fWhat')||{}).value||'','Статус':(document.getElementById('fStatus')||{}).value||'','Доказательства':(document.getElementById('fProof')||{}).value||'','Когда произошло':(document.getElementById('fWhen')||{}).value||''};},
+          onSuccess:function(){var b=document.querySelector('#rabotaForm .progress-bar');if(b)b.style.display='none';document.getElementById('rabotaForm').style.display='none';document.getElementById('rbSuccess').style.display='block';}});
       }
       }
-    }
   var titleEl = document.getElementById('rbTitle');
   var subEl = document.getElementById('rbSub');
   var kickerEl = document.getElementById('rbKicker');

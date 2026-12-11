@@ -186,7 +186,7 @@
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/110730303" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
-<script src="https://forms.yandex.ru/_static/embed.js"></script>
+
 </head>
 <body>
 <div class="container">
@@ -330,16 +330,8 @@
   <!-- Контакт -->
   <section class="form-section reveal" style="animation-delay:0.35s;" id="form-section">
   <p style="font-size:13px;color:var(--ink-soft,#a9b4c7);margin-bottom:16px;line-height:1.65;max-width:500px;margin-left:auto;margin-right:auto;text-align:center;">Анкета нужна, чтобы сопоставить заявку с вашим сообщением. Подробности ситуации и документы не указывайте в форме — их можно обсудить после того, как вы самостоятельно напишете нам в мессенджере.</p>
-<div id="main-yform-wrap" style="width:100%;max-width:650px;margin:0 auto;">
-    <iframe
-      id="main-yform"
-      src="https://forms.yandex.ru/u/6a966ca9f47e73fef3e3a154/?iframe=1"
-      frameborder="0"
-      name="ya-form-6a966ca9f47e73fef3e3a154"
-      style="width:100%;min-height:520px;border:0;"
-      scrolling="no">
-    </iframe>
-  </div>
+<div id="main-yform-wrap" style="width:100%;max-width:650px;margin:0 auto;"></div>
+  <div id="rl-docs-ok" style="display:none;text-align:center;padding:24px 12px;"><p style="font-size:20px;font-weight:700;margin-bottom:8px;">Заявка отправлена ✓</p><p style="font-size:14px;line-height:1.6;color:var(--ink-soft,#a9b4c7);">Теперь напишите мне в <a href="https://t.me/a_likhacheva2026" style="color:#c9a84c;">Telegram</a> или <a href="https://wa.me/79920011995" style="color:#c9a84c;">WhatsApp</a> сообщение «Я оставила заявку» — и мы начнём.</p></div>
   <p style="font-size:12px;color:var(--ink-soft,#a9b4c7);margin-top:10px;text-align:center;">
     <a href="/privacy-policy.html" style="color:#c9a84c;">Политика обработки персональных данных</a>
     &nbsp;·&nbsp;
@@ -596,5 +588,13 @@ function ymSafeMsg(messenger, page) {
   </button>
 </div>
 <!-- /Floating chat widget -->
+
+<script src="/assets/lead-form.js"></script>
+<script>
+RekoLead.mount(document.getElementById('main-yform-wrap'),{
+  topic:'Юридические документы', sourcePage:'/documents.html', goal:'documents_form_submit',
+  onSuccess:function(){document.getElementById('main-yform-wrap').style.display='none';document.getElementById('rl-docs-ok').style.display='block';}
+});
+</script>
 </body>
 </html>
